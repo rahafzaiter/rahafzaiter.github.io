@@ -1,0 +1,386 @@
+[
+{
+"p": "bazark",
+"s": 1,
+"t": "Buying from a stranger, without the worry",
+"x": "Buying used items online in Saudi Arabia often means paying a stranger with no protection. Listing takes long and return rights are unclear. As the UX/UI designer, I worked with the development team to make buying and selling simple, safe and fair for both sides. The product Bazark is a Saudi marketplace where individuals and stores buy and sell new and used items, from phones to cars and homes. It runs on iOS, Android, web and an admin dashboard, in Arabic and English. 2024–2026. The problem Weak trust, fear of losing money, long listing steps, unclear returns and limited payment options stop people from trading online. Sellers also don’t know when they’ll be paid. Objectives Trust & protection Hold the buyer’s payment until the item arrives as described. Faster listing Let AI fill a listing from a photo. Easy discovery Help people find the right item in any category. Flexible payment O"
+},
+{
+"p": "bazark",
+"s": 2,
+"t": "What sellers and buyers told me",
+"x": "Before designing, I needed to understand why people hesitate to buy and sell online, from both sides of the deal. I interviewed 3 sellers and 2 buyers about their last sale or purchase, then ran follow-up interviews with new users after the first design. Reconstructed notes: paraphrased, not quotes 5 interviews Follow-up interviews Survey with 20 people Hotjar 8 competitors Affinity mapping Person What I heard Opportunity P01 · SELLER · LISTING Adding a listing takes too many steps. Writing a good description is hard. Choosing the right category takes effort. AI listing P02 · SELLER · PAYOUTS I want to know when the sale money arrives. Why is part of my money on hold? How much can I withdraw right now? Seller wallet P03 · SELLER · REACH & RIGHTS Some platforms feel like electronics only. I need categories that help buyers find me. Who pays for return shipping? Discovery and return policy"
+},
+{
+"p": "bazark",
+"s": 3,
+"t": "A survey to check the themes",
+"x": "To check the interview themes with more people, 20 participants answered an online survey about buying and selling on online platforms. It had 24 questions. Results aren’t available, so no charts or percentages are shown Trust & problems Biggest problem when buying used items online Who should handle returns and complaints What matters most when choosing a platform Buying Auction or direct purchase, and why Would you like to negotiate prices Would you track orders inside the platform Selling Would you sell a used item Preferred fee: subscription, per listing or commission How important are photos and videos Expectations Preferred support channel Interest in loyalty points Must-have features: ratings, support, shipping, clear returns"
+},
+{
+"p": "bazark",
+"s": 4,
+"t": "Nine themes, and most were about trust and money",
+"x": "They kept coming back across interviews, the survey questions, Hotjar and competitors. Trust & safety Weak trust between strangers. Trust and money Buyer hesitation Buyers hold back from paying. Trust and money Financial uncertainty Fear of losing money. Trust and money Listing complexity Posting takes too many steps. Effort and clarity Unclear product info Real condition is hard to judge. Effort and clarity Return policies Refund rules are unclear. Trust and money Payment flexibility Few ways to pay. Trust and money Product discovery Hard to find the right item. Effort and clarity Category diversity Phones, cars and homes need different details. Effort and clarity"
+},
+{
+"p": "bazark",
+"s": 5,
+"t": "Eight platforms, and the gap between them",
+"x": "I compared eight Saudi platforms across four markets to see what they do well and where Bazark could stand out. Reconstructed, Dec 2026 Platform Market Strength Weakness Haraj General Huge reach and fast posting Seller ratings and chat Payment protection is optional Ratings don’t confirm a real sale Soum General Holds payment until the buyer confirms Shipping tracking and returns Mostly used electronics Set rules before seller payout Dubizzle General Many categories and sub-categories Search by location Too many categories can slow choice Payment and returns not verified Aqar Real estate Map-first property search Sale and rent kept separate Contact only, no transaction Complex search criteria Bayut Real estate Specialised filters and map view AI property value estimate Dense information Property jargon Gathern Stays Shows cancellation policy before payment Booking management Policies dif"
+},
+{
+"p": "bazark",
+"s": 6,
+"t": "Every note led to a feature",
+"x": "I grouped every interview note by theme. Eight clusters appeared, and each became a design opportunity. Reconstructed from paraphrased notes P01 to P03 are sellers, P04 and P05 are buyers. Cluster Notes Became Trust & safety P04: Is this seller reliable? P04: Afraid to pay and get a faulty item P04: My money must be safe if there’s a problem Protected payment Listing experience P01: Too many steps to add a listing P01: Typing every detail is tiring P01: Post in as few steps as possible AI listing Financial transparency P02: When does the sale money arrive? P02: Why is some money on hold? P02: How much can I withdraw? P02: Track money without calling support Seller wallet Returns & refunds P03: My rights when a buyer returns P03: Who pays return shipping? P04: Afraid I can’t return it P04: Show the return policy before I pay P02: What happens to my money on a return? Clear return flow Pay"
+},
+{
+"p": "bazark",
+"s": 7,
+"t": "Make selling easy, and buying feel safe",
+"x": "Sellers like Faisal and buyers like Noura want to trade online, but weak trust, fear of losing money, long listing steps and unclear returns stop them. How might we Make listing quick for any item, for sellers like Faisal? Show sellers like Faisal exactly where their money is? Make return rights clear before anyone pays? Keep buyers like Noura safe until the item arrives? Help buyers like Noura find items and pay their way?"
+},
+{
+"p": "bazark",
+"s": 8,
+"t": "One seller and one buyer",
+"x": "Two patterns led to different design decisions, so I built one seller and one buyer from the interviews. Representative: name and demographics are illustrative Faisal, seller Age: 34 · Gender: Male · City: Riyadh · Occupation: Sells used items on the side · Evidence: P01, P02, P03 “I want to post an item in a few steps and know exactly when I’ll get paid.” Interview summary, not a verbatim quote Goals and needs Goal: sell fast to interested buyers. Need: details filled in for him. Need: a clear payout status. What gets in the way Listing: too many steps, every detail typed by hand. Category: hard to pick the right one. After the sale: money on hold with no reason. Returns: unclear who pays the shipping. Story Faisal sells used electronics and home items in his spare time. He lists from his phone after work, often several items at once. Writing the details takes long, and after a sale he "
+},
+{
+"p": "bazark",
+"s": 9,
+"t": "What one full deal needs",
+"x": "With the development team, I ranked features by what one buyer and one seller need to finish a full deal. Proposed MVP scope, not the release order Must have Sign-up & verification Search & categories Listing Messaging Protected payment Shipping & tracking Returns Seller wallet Admin dashboard Should have AI listing Tamara installments Offers Ratings Notifications Wishlist Could have Auctions Auto-bidding AI price suggestions Follow sellers Store tools Partial refunds Won’t have yet Holiday booking Property & car financing Virtual tours Inspection services From problem to solution Feature Problem Solution AI listing Listing is long A photo fills the listing Protection Fear of losing money Payment held until confirmed Returns Unclear rights Guided return request Wallet Unclear payouts Clear balance states Tamara Few ways to pay Installments at checkout Discovery Hard to find items Filters"
+},
+{
+"p": "bazark",
+"s": 10,
+"t": "Where everything lives",
+"x": "Card sorting shows how people group information, so navigation matches what they expect. These cards are grouped by the page where each item lives in Bazark. Illustrative sample, not participant results Homepage Search and notifications Verification banner Seller stories “Can’t find it?” request Start selling banner Top categories Recently viewed Shop / category page Category, type and brand filters Grid, list or map view Sort and filter Auction items with bids Add to wishlist Seller rating on cards Product page Photo gallery Price and discount Condition and category tags Buy now Send offer Seller card and rating Warranty, delivery and returns Checkout Express pay: STC, Apple, Google Ship, pick up or drop off Saved addresses Card or Tamara Order summary Delivery instructions Add listing AI assistant or manual Photo and note AI suggestions Fields per category Condition tags Price, offers "
+},
+{
+"p": "bazark",
+"s": 11,
+"t": "Two journeys that had to work",
+"x": "Noura buying with confidence, and Faisal selling with AI until the money reaches his wallet. Noura buys Open the app Search or browse categories Product details Trust the listing? Pay by card or Tamara Payment held by Bazark Ship and track Matches the listing? Confirm, and the seller is paid If she doesn’t trust the listing, she goes back to search. If the item doesn’t match, she sends a return request with a reason and gets a refund. Faisal sells Tap Sell AI or manual? Upload a photo and a note AI fills title, details and category Review the AI suggestions Category fields and price Publish the listing Order received, ship it Buyer confirms? Money in wallet Withdraw If he chooses manual, he fills in the details by hand, then joins the same steps. If the buyer doesn’t confirm, the return is handled by policy."
+},
+{
+"p": "bazark",
+"s": 12,
+"t": "The homepage, before and after",
+"x": "The first homepage listed everything. The Enhanced version leads with trust and gives sellers and buyers a clear next step. Before Long feed of product rails with similar weight Verification shown only as a warning strip No clear path for someone who wants to sell After Verification banner with a direct action Seller stories and a request box for items people can’t find (approved, not released yet) “Start selling” entry point on the home screen"
+},
+{
+"p": "bazark",
+"s": 13,
+"t": "A photo does the typing",
+"x": "Sellers choose AI or manual. The manual way stays right beside it, so nobody is made to use AI. List with the AI assistant A photo and a short note let the AI fill in the details. AI or manual, photo upload, generate data. Manage my listings Listed and demand products, filtered by status, with view, edit and delete on every card. Track each listing Status, views and favourites show how each listing performs."
+},
+{
+"p": "bazark",
+"s": 14,
+"t": "Reasons to trust, before paying",
+"x": "Payment is held until the buyer confirms the item, and return rights are shown before paying. Discover on Home Trust comes first: a verification banner, seller stories and a request box for items people can’t find (approved, not released yet). Browse the shop Filters for category, type and brand, with grid, list or map view. Auctions sit beside fixed prices. Decide on the product Price, savings and stock up front, with Buy Now and Send Offer side by side."
+},
+{
+"p": "bazark",
+"s": 15,
+"t": "One system, two directions",
+"x": "It serves the app, the website and the admin dashboard, in Arabic right-to-left and English left-to-right. 50 #EFF4FD 100 #DEE8FA 200 #BDD1F6 300 #9BB9F1 400 #7AA2ED 500 #296BE8 600 #134EBB 700 #023595 800 #002468 900 #00153D Main colours Primary #296BE8, secondary #2DA5F3 and accent #F6850C English type Plus Jakarta Sans: Regular, SemiBold and ExtraBold, at 40, 24, 16 and 13 Arabic type Cairo, right to left بيع أسهل. شراء بثقة، وحقوق محفوظة للطرفين. Logo App icon on brand blue, wordmark in Comfortaa Buttons Buy Now, Send Offer, Login, Disabled Tags New, Published, Classified, Sold, Real Estate, 29% Off Input Title * Status messages “Your identity has not been verified” “Only 2 items left in stock” “Active listing, visible to everyone”"
+},
+{
+"p": "bazark",
+"s": 16,
+"t": "The same system on desktop",
+"x": "Buyers pay here, and sellers track their money. Home The same categories, stories and auctions, with more room. Pay at checkout Order summary and flexible payment options on one page. Track the wallet Balance, payouts and transactions in one place."
+},
+{
+"p": "bazark",
+"s": 17,
+"t": "From 15 minutes to 1 or 2",
+"x": "15 → 1–2 min Time to publish a listing, measured in small usability tests with the AI listing assistant 600+ screens Designed from research to a live marketplace, 2024 to 2026 3 platforms App, website and admin dashboard 2 languages Arabic RTL and English LTR What I learned Trust before features Verification and buyer protection shaped decisions more than any single feature. AI saves work, not thinking Sellers still need to review and edit what the AI writes. Design for RTL from day one Icons, arrows and numbers change direction. It is not a late translation. Stay close to developers A shared design system made handoff faster with fewer errors. Next steps Proposed Analyse the survey Turn the 20 responses into findings and compare them with the interviews. Test auctions Run usability tests on bidding and payouts with real sellers. Improve AI listings Track how often sellers edit AI text a"
+},
+{
+"p": "cook-buddy",
+"s": 1,
+"t": "A chef’s dish becomes a counted basket",
+"x": "Cook Buddy is an Arabic mobile app. It turns a chef’s dish into a grocery basket sized for the people eating, then stays with the cook step by step until the food is ready. Time Four days of building, inside a six-day hackathon Event Nmkkn AI Hackathon, November 2026 Platform Mobile app for the Saudi market Team Anwar Aljohani, Rahaf Zaiter, Haifa Albishr and Lina Aljohani"
+},
+{
+"p": "cook-buddy",
+"s": 2,
+"t": "Finding a recipe is the easy part",
+"x": "A beginner finds the recipe, but doesn’t know what to buy. «وش نطبخ اليوم؟» “What do we cook today?” is a question every home repeats. Tiring to prepare Even after choosing the dish, getting ready for it is still tiring. Converted by hand Chefs’ recipes are everywhere, but turning them into groceries for the right number of people is manual work, on paper or in phone notes. Missing or wasted An ingredient is missing at cooking time, or people buy extra that they don’t need."
+},
+{
+"p": "cook-buddy",
+"s": 3,
+"t": "From dish to basket to cooking",
+"x": "Set how many people are eating. The app works out the amount and the pack size of every ingredient, and the groceries arrive before cooking time. 1. Choose your dish From a chef’s page, search or categories. 2. Prepare the basket The same ingredients with amount and pack size, minus what is already at home. 3. Cook it yourself The chef’s own steps, with video and pictures for each one. Choose the dish, get the ingredient list ready, receive the ingredients, then cook and enjoy it."
+},
+{
+"p": "cook-buddy",
+"s": 4,
+"t": "A beginner who cooks today",
+"x": "They open the app an hour or two before cooking, and want the ingredients to arrive fast. Living alone A student or employee who cooks for one or two. Newly married Cooks for the home and wants to learn new dishes. A parent Wants to try a new dish for the family. A chef’s follower Wants to cook the chef’s dishes with the same ingredients."
+},
+{
+"p": "cook-buddy",
+"s": 5,
+"t": "From guessing to a ready list",
+"x": "Before With Cook Buddy Likes a recipe but doesn’t know what to buy Picks the dish from the chef’s page, and the app prepares a basket with its ingredients Writes the shopping on paper or in phone notes An ingredient list that is ready, with no typing Guesses the amounts for the number of people Amounts are worked out for the number of people, next to the pack size Misses an ingredient, or buys extra that is wasted Removes what is at home and edits the amount Searches a delivery app that doesn’t know the dish The groceries arrive before cooking time Cooks while moving between the recipe and the phone Finishes with the chef’s own steps"
+},
+{
+"p": "cook-buddy",
+"s": 6,
+"t": "Five core features, and fewer walls",
+"x": "People browse and fill the basket as guests. They sign up only at payment. Chefs and dishes From a chef’s page, search or categories. Dish page and steps Picture, time, difficulty and ingredients before ordering. Location and people Servings start at 4, and location is asked only once. Ingredient list «تحتاج X · العبوة Y» with «عندي بالبيت» “You need X, the pack is Y”, with “I have it at home”. Basket and order A suggested supermarket, delivery fee and arrival time. Added by the team A dishes page with search and filters, My orders with “Order it again”, video and pictures for each step, and Ask Buddy. What we chose not to build yet Health and allergies Calories More than one dish in a basket An English version"
+},
+{
+"p": "cook-buddy",
+"s": 7,
+"t": "From “what do we cook?” to “start cooking”",
+"x": "Six stops. 1. Home and dishes Today’s dish, “A dish in 20 minutes”, and every dish with search and filters. Home All dishes Filters 2. Chef, dish and number of people They see the whole dish before ordering: time, difficulty, ingredients and steps. Then they set the number of people, and their location the first time. The chef The dish How many are eating 3. Ingredients and basket «تحتاج 400 جم، والعبوة 1 كجم» “You need 400 g, the pack is 1 kg.” One tap removes what is at home, and the basket fills from the suggested supermarket. Ingredients Basket 4. Sign-up and payment Only now: phone number and a WhatsApp code, then Apple Pay or mada. Phone number Code Payment 5. Tracking and orders They follow the order on the map until it arrives, and can order it again. On the way My orders 6. Cooking steps and Ask Buddy Step by step with video and pictures, and answers by text or voice. A step The"
+},
+{
+"p": "cook-buddy",
+"s": 8,
+"t": "An assistant that stays in the kitchen",
+"x": "Ask Buddy answers questions about the current step, by text or voice, on the dish page and in the cooking steps. It runs on AI through an API. Its job Answer about the step, and suggest playing the video from a certain point or going back a step. Its limits It never changes the servings, the basket or the order. A question outside cooking brings the person back to the step. An example answer Chicken kabsa, step 2, for 4 people. قلّبه بملعقة خشب عريضة من تحت لفوق، ولا تحرّكه أول دقيقتين لين يمسك لون. “Stir it with a wide wooden spoon from bottom to top, and leave it alone for the first two minutes until it takes colour.”"
+},
+{
+"p": "cook-buddy",
+"s": 9,
+"t": "A practical kitchen companion",
+"x": "It brings cooking closer to a beginner. The tone is friendly, simple, encouraging, warm and clear. Clarity “You need 200 g, the pack is 1 kg” removes the guessing. Control They remove what they have and edit the basket, so the decision feels theirs. Confidence Step by step with the chef, they cook by themselves. How the tone moves From short to detailed, and from friendly to practical. Friendly and short “What do we cook today?”, confirmation messages Friendly and detailed The chef’s advice, Ask Buddy’s answers Practical and short Action buttons, error messages Practical and detailed Cooking steps, the ingredient list The words Simple Saudi dialect, short sentences, and numbers in English digits. We say Instead of جهّز السلة Get the basket ready أضف المنتجات إلى العربة Add the products to the cart عندي بالبيت I have it at home استبعاد العنصر Exclude item تحتاج 400 جم · العبوة 1 كجم You n"
+},
+{
+"p": "cook-buddy",
+"s": 10,
+"t": "The warmth of a home kitchen",
+"x": "Warm colours, white space and pictures of whole dishes. The interface serves the picture and doesn’t compete with it. A modern home kitchen, warm and clear Clear lines and soft corners Food pictures are the hero, and the interface helps Whole dishes, from above or at 45°, in natural light"
+},
+{
+"p": "cook-buddy",
+"s": 11,
+"t": "A chef’s hat inside the two o’s",
+"x": "The hat is cut from the space between the letters, with four approved colour pairings. Vanilla on orange Orange on vanilla Black on white White on black Clear space X is half the outer height of the letter o, on all four sides. Smallest sizes: primary 120px, horizontal 160px, symbol 48px, app icon 48×48."
+},
+{
+"p": "cook-buddy",
+"s": 12,
+"t": "One orange for the brand and the buttons",
+"x": "Vanilla is for the logo and social posts. Black and white are for text and backgrounds. 50 #FEF5EE 100 #FEE8D6 200 #FBCEAD 300 #F9AC78 400 #F57F42 500 #F25D1D 600 #D43F12 700 #BC3112 800 #962816 900 #792315 950 #410F09 Main colours Orange #D43F12 and vanilla #FFE58A, with neutrals #0D0D0D, #5C5C5C, #C9B89A and #FFFFFF Where shades go Cards 100, borders 200, buttons 600, shadows 950 Contrast White on orange 4.65:1. Black on vanilla 16.83:1. Vanilla on orange 3.72:1, for the logo and large titles only. Tajawal, regular and medium Style Size and weight Display 40/52, 500 Heading 28/38, 500 Subheading 20/28, 500 Body 16/26, 400 Button 16/24, 500 Caption 14/20, 400"
+},
+{
+"p": "cook-buddy",
+"s": 13,
+"t": "The brand outside the app",
+"x": "A social campaign in three posts, the app icon and the grocery bag. App icon"
+},
+{
+"p": "cook-buddy",
+"s": 14,
+"t": "The others start from the cart. We start from the chef",
+"x": "In the team’s research in November 2026, we found no Saudi app that joins the dish, the basket and the cooking. Global recipe apps Offer: turning a recipe into a basket. Missing: Arabic, our shops and our dishes. Saudi delivery apps Offer: local shops and delivery. Missing: they start from the cart and don’t know the dish. Cook Buddy Starts from the chef’s dish. Shows what you need next to the pack size. Finishes with the cooking steps and Ask Buddy."
+},
+{
+"p": "cook-buddy",
+"s": 15,
+"t": "How we would know it works",
+"x": "Targets, not results Under 3 minutes From Home to “Start cooking”, with no explanation. 4 of 5 users Understand “You need X, the pack is Y” and remove what they have without help. We succeed if people Reach a ready basket in minutes without writing a list Get the right amounts, with nothing missing or wasted Finish the dish with the chef’s steps, and order a second one What could make it fail A mistake in ingredients or amounts Too many steps before the basket Products out of stock or late delivery Ask Buddy giving wrong steps"
+},
+{
+"p": "cook-buddy",
+"s": 16,
+"t": "One tool for each day",
+"x": "Day 1 Claude: the idea summary and Cook Buddy’s story Day 2 Claude and Figma: MVP brief, wireframes and prototype Day 3 ChatGPT: identity guide, brand and campaign Day 4 Lovable: building the app by vibe coding, with data on Supabase What this case can’t prove We have not tested it with users. Payment and delivery are simulated. Thank you To the Nmkkn team and the coaches Ziyad ALRuwashid, Arwa Alamri, Eynas Alnahari and Noura AlOtaibi."
+},
+{
+"p": "rida",
+"s": 1,
+"t": "Something you put on, and feel held in",
+"x": "Quiet luxury, fully covered. فخامة هادئة، ستر كامل AI-generated image"
+},
+{
+"p": "rida",
+"s": 2,
+"t": "Buying an abaya online is a guess",
+"x": "She shouldn’t have to guess. Size Every house cuts differently. Length Heels change where the hem falls. Colour Hard to judge on a screen. Who I designed it for Proto-persona, not from user research Noura, 28, Doha Pear shape, 163 cm, wears a 5 cm heel, warm undertone. How might we show her how it falls on her, before she pays?"
+},
+{
+"p": "rida",
+"s": 3,
+"t": "One minute to her size",
+"x": "Or she skips the questions: two photos, front and side, deleted right after. Start Skin and shape Height and heel Her size Try it on"
+},
+{
+"p": "rida",
+"s": 4,
+"t": "Saved once. Used everywhere",
+"x": "Two abayas compared side by side on her model Skin tone Five tones to choose from. Height and heel The hem moves with her. Undertone Colours picked for her. Her size and a comparison, in the demo. 11 seconds, no sound."
+},
+{
+"p": "rida",
+"s": 5,
+"t": "Every abaya is cut to fall, not to fit tight",
+"x": "The drape In motion The fabric"
+},
+{
+"p": "rida",
+"s": 6,
+"t": "A stylist who speaks her dialect",
+"x": "Afnan افنان، منسّقتك helps by chat or voice. She never invents stock, prices or sizes. She reads them from the store. Chat Gulf Arabic or English. Builds her model From a conversation. Voice call She can interrupt. Her brain Rules, knowledge and tools."
+},
+{
+"p": "rida",
+"s": 7,
+"t": "Nine pieces on the rail",
+"x": "She runs a hand along the rail, and takes one down. Noor Abaya QAR 2,150"
+},
+{
+"p": "rida",
+"s": 8,
+"t": "A rail you can run your hand along",
+"x": "The rail Abayas swing and turn. Hover shows name and price. Picked for her shape Her model sorts the collection. Bilingual Arabic RTL and English. Rail interaction adapted from an open-source tutorial."
+},
+{
+"p": "rida",
+"s": 9,
+"t": "Her size travels with her",
+"x": "Size and length are filled in, and pre-orders are flagged before Eid. Added to bag Bag Checkout Confirmed"
+},
+{
+"p": "rida",
+"s": 10,
+"t": "Quiet luxury, in tokens",
+"x": "34 variables, 13 text styles, and components for the rail, avatar, chat and checkout. Cream White Sand Line Brown Burgundy Black Cormorant Garamond Headings Jost The interface Readex Pro Arabic رداء"
+},
+{
+"p": "rida",
+"s": 11,
+"t": "What comes before launch",
+"x": "Test with real women In Doha, Riyadh and Dubai, before trusting the size logic. Measure Size confidence, returns for fit and checkout completion. Real photography Back, side and stitching shots for every abaya. What this case can’t prove I have not tested RIDA with shoppers. Noura is an assumption, not research."
+},
+{
+"p": "ux-writing",
+"s": 1,
+"t": "A team chat for people new to remote work",
+"x": "Anjez is an Arabic-first platform where Arabic-speaking creative teams chat, share tasks and track their hours. It was our graduation project in the Advanced UX Writing course, and was not released. My role Team lead and planning, interviews and research, voice and tone, microcopy, copy tests and interface. It was a team project. What we delivered A voice and tone, a content style guide, microcopy for key components, copy variants and mock-ups."
+},
+{
+"p": "ux-writing",
+"s": 2,
+"t": "Two people who feared the wrong tap",
+"x": "Eman, an employee New to remote work and nervous. Afraid that one wrong tap will break something. Learns fast when guidance is clear. Abu Fahd, a manager More than 20 years of paper and face-to-face meetings, now leading a remote team. No time or patience for a new tool."
+},
+{
+"p": "ux-writing",
+"s": 3,
+"t": "Friendly and clear, never controlling",
+"x": "We are We are not Thinking like the user Technical or distant Clear in our guidance Vague Friendly Formal Reassuring and flexible Controlling Rules I wrote for the team’s guide Start with a direct verb. Cut openings such as «نود إعلامك بأنه» (“We would like to inform you that”) and «يرجى العلم» (“Please note”). Keep titles to 3 or 4 words. Turn guidance longer than two lines into bullet points. Be brief, except when the person is worried: errors, deleting, permissions. There, explain why. Say what happened in plain words, not «خطأ 404» (“Error 404”) or «فشلت العملية» (“The operation failed”)."
+},
+{
+"p": "ux-writing",
+"s": 4,
+"t": "First steps, without the nerves",
+"x": "Three messages that a new employee meets first. Onboarding · Anjez · Written by me 1. Time tracking, without feeling watched A nervous new employee meets the timer for the first time. First version العمل عن بُعد لا يعني إثبات الإنتاجية بضغط وتوتر. العداد الزمني وُجد ليحفظ الحقوق بضغطة زر وبمرونة تامة، بدون أي شعور بالمراقبة. Remote work doesn't mean proving productivity under pressure. The timer protects your rights at the press of a button, with no feeling of being watched. Final version نظام متكامل صُمم خصيصًا لحفظ ساعات عملك وتسجيل إنجازاتك. A complete system, made to save your work hours and record your achievements. Reason Our guide replaced words about monitoring with words about saving hours. Naming \"being watched\" puts the fear on the page. Evidence Changed in our second round, before user testing. Onboarding · Anjez · Written by me 2. Today's tasks The first step after signing u"
+},
+{
+"p": "ux-writing",
+"s": 5,
+"t": "One message, three versions",
+"x": "Each version solves a different worry. Confirmations · Anjez · Written by the team 4. Leaving a channel One tap could cut Eman off from her team. She feels hesitation, doubt and fear. Version 1 هل ترغب في مغادرة القناة؟ Do you want to leave the channel? Version 2 سيتم إزالة القناة وكافة الملفات فيها. لن تتلقى أي إشعارات إضافية من هذه القناة. هل ترغب في مغادرة القناة؟ The channel and all its files will be removed. You won't get more notifications from it. Do you want to leave? Version 3 يمكنك التواصل مع إدارة فريقك لإعادتك للقناة لاحقًا. هل ترغب في مغادرة القناة؟ You can ask your team's admin to add you back later. Do you want to leave? Buttons in all three تراجع · غادر (Go back · Leave) Reason Version 1 leaves her guessing, version 2 lists what she loses, version 3 shows the way back. How we planned to measure it Fewer requests to be added back to a channel. Labels · Anjez · Written by t"
+},
+{
+"p": "ux-writing",
+"s": 6,
+"t": "Words from a home kitchen",
+"x": "Three labels from Cook Buddy. Labels · Cook Buddy · Written by me 6. A basket, not a cart Instead of أضف المنتجات إلى العربة Add the products to the cart We say جهّز السلة Get the basket ready Reason Short, spoken Saudi Arabic, about cooking rather than shopping. Evidence Not tested yet Labels · Cook Buddy · Written by me 7. Already at home Instead of استبعاد العنصر Exclude item We say عندي بالبيت I have it at home Reason It is what a person would say, not what the system does. Evidence Not tested yet Labels · Cook Buddy · Written by me 8. How much do I need? Instead of الكمية: 0.4 Quantity: 0.4 We say تحتاج 400 جم · العبوة 1 كجم You need 400 g · the pack is 1 kg Reason It removes the guess between what the recipe needs and what the shop sells. Evidence Not tested yet"
+},
+{
+"p": "ux-writing",
+"s": 7,
+"t": "Where I trained: Advanced UX Writing",
+"x": "I took the advanced course by كتابة تجربة المستخدم بالعربية (UX Writing in Arabic) in 2026, ranked first in its final exam, and led the Anjez team for the graduation project. Format Ten weeks, for content writers and UX/UI designers. Teacher Mahmoud Abd Rabo, UX writer, content designer and founder of the platform. To graduate A final exam and a graduation project reviewed by the teacher. What the course covers Research and roles The UX writer’s role and the people they work with, user needs, worries and product research. Voice and style Voice, tone and a content style guide. Structure Information architecture, user journeys and consistent terms. Microcopy Buttons, notifications, errors, tooltips and onboarding, with the Microcopy Canvas. Testing Mock-ups in Figma, and usability tests on prototypes. Accessibility Usability, cognitive load and WCAG. Workflow From research to developer han"
+},
+{
+"p": "ux-writing",
+"s": 8,
+"t": "What this work can’t prove",
+"x": "Anjez is a course project and was not released, so there are no usage numbers. The three Cook Buddy labels are not tested yet. Entries marked “Written by the team” are shared work."
+},
+{
+"p": "velrene",
+"s": 1,
+"t": "An online shop for a shoe brand nobody knows yet",
+"x": "1. Overview VELRÈNE is a concept shop for luxury women’s shoes in the UK, France and Italy. I designed the brand, the shop and the buying journey, from the first ad to a free exchange. Aria 85 Patent leather, 85 mm heel, £890 Noa 65 Satin, 65 mm heel, £820 Mae Flat Calfskin, 10 mm heel, £690 My role Product designer: brand, UX, UI and prototype Screens 48 desktop and 48 mobile Tools Figma, AI images and AI-assisted code for the demo Status Concept project, no real orders"
+},
+{
+"p": "velrene",
+"s": 2,
+"t": "What I learned before designing",
+"x": "2. Research I had a brand brief and one practice interview. I also studied how known shops handle the difficult moments. Real shoppers still need to confirm all of this. “I’d buy the suggested size if returns were free.” From one role-play interview, translated from Arabic Four ideas I borrowed Hermès Shows the shoe alone and on a foot. So does VELRÈNE. Jimmy Choo Lets shoppers share a wishlist. Mine hides private details. NET-A-PORTER Collects exchanges from home. I start this from the order. Baymard Institute Studies guest checkout. Mine needs no account."
+},
+{
+"p": "velrene",
+"s": 3,
+"t": "Who she is, and what stops her buying",
+"x": "3. Definition The statement dresser She is an assumed shopper. I have not met her in research yet. Finds A bold shoe on Instagram, and wants that exact pair Checks Measurements, other brands and a friend’s opinion Buys When the size makes sense and returns are free Four doubts, and my answer to each Is it worth the price? Close-ups of the leather, stitching and buckle Which size is mine? A size finder for each shoe What if it pinches? A free exchange, collected from home How will it arrive? A choice of box at checkout"
+},
+{
+"p": "velrene",
+"s": 4,
+"t": "Three choices, and what I turned down",
+"x": "4. Ideation Each picture shows what I chose. Choosing a size Turned down: a size chart A chart lists sizes. It can’t say how this shoe fits, so I ask about her feet and suggest one size. Choosing a box Turned down: an “Add gift wrap” checkbox A checkbox is easy to miss. A full step adds one more screen, and lets her see each box first. Placing the story Turned down: film first, shop after A film before the shop makes her wait. The shoes come first, and the story sits below them."
+},
+{
+"p": "velrene",
+"s": 5,
+"t": "How she buys, step by step",
+"x": "5. Design Each red dot is a tap. It opens the next screen. A. Find the pair Home All shoes Filters Aria 85 From an ad. The ad opens Aria 85 directly. She skips three screens. B. Find the size Choose a method Measure both feet Shape and comfort Suggested: EU 38 Back to the shoe. EU 38 is selected. She adds it to her bag. C. Pay without an account Added to bag 1 · Delivery 2 · Packaging 3 · Review and pay Confirmation D. Exchange it if it doesn’t fit Her order How did it fit? Home collection Collection booked Or a refund. She can return the pair instead. E. When her size is sold out Out of stock Restock alert Pre-order Or another pair. Noa 65 is in stock in her size."
+},
+{
+"p": "velrene",
+"s": 6,
+"t": "Why the name is VELRÈNE",
+"x": "It joins velvet and reine, the French word for queen. Bodoni Moda Logo and shoe names Cormorant Garamond Headings and the story DM Sans Buttons, prices and details Ink Paper Porcelain Line Slate Opera burgundy Black and white stay the same. Each collection brings its own accent colour, and Opera’s is burgundy."
+},
+{
+"p": "velrene",
+"s": 7,
+"t": "The home page: shoes first, story second",
+"x": "1. Campaign Shop the shoe or play the film 2. Collection Three shoes with prices 3. Her Reign The scroll story 4. Close-up Stitching and buckle 5. Gifts A look inside the box"
+},
+{
+"p": "velrene",
+"s": 8,
+"t": "Her Reign: a scroll story about one shoe",
+"x": "A modern Cinderella loses her shoe at the opera, goes back for it and walks on. 1. She runs 2. She loses a shoe 3. She looks back 4. She picks it up 5. She walks on 6. The shoe is one tap away She can scroll it, play it in 35 seconds or skip it. If her device is set to reduce motion, she sees still images."
+},
+{
+"p": "velrene",
+"s": 9,
+"t": "The product page shows why it costs £890",
+"x": "1. Two views The shoe alone and on a foot 2. Size help Next to the sizes 3. Free returns Right under Add to bag 4. Close-ups Stitching and buckle, enlarged"
+},
+{
+"p": "velrene",
+"s": 10,
+"t": "Find my size gives one clear suggestion",
+"x": "The demo uses sample size rules. They still need testing with real feet. 1. About this shoe The toe shape and strap, in one line 2. Honest about doubt It says the size is an estimate 3. A second option She can compare the next half size"
+},
+{
+"p": "velrene",
+"s": 11,
+"t": "She sees the box before she pays",
+"x": "The home page opens it in three steps. Wrapped Opened Revealed Then she picks one at checkout The signature box, or a gift with a ribbon and her own note. Both come with a care card."
+},
+{
+"p": "velrene",
+"s": 12,
+"t": "What I would test first",
+"x": "6. Next steps I would give a first-time shopper three tasks and watch where she stops. 1. Find the shoe from the ad Does she reach the right pair? 2. Choose a size Can she say why she chose it? 3. Exchange it Can she do it without help?"
+}
+]
