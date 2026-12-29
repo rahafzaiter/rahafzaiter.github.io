@@ -3,25 +3,19 @@
 "p": "bazark",
 "s": 1,
 "t": "Buying from a stranger, without the worry",
-"x": "Buying used items online in Saudi Arabia often means paying a stranger with no protection. Listing takes long and return rights are unclear. As the UX/UI designer, I worked with the development team to make buying and selling simple, safe and fair for both sides. The product Bazark is a Saudi marketplace where individuals and stores buy and sell new and used items, from phones to cars and homes. It runs on iOS, Android, web and an admin dashboard, in Arabic and English. 2024–2026. The problem Weak trust, fear of losing money, long listing steps, unclear returns and limited payment options stop people from trading online. Sellers also don’t know when they’ll be paid. Objectives Trust & protection Hold the buyer’s payment until the item arrives as described. Faster listing Let AI fill a listing from a photo. Easy discovery Help people find the right item in any category. Flexible payment O"
+"x": "Buying used items online in Saudi Arabia often means paying a stranger with no protection. Listing takes long and return rights are unclear. As the only product designer, I worked with the development team to make buying and selling simple, safe and fair for both sides. The product Bazark is a Saudi marketplace where individuals and stores buy and sell new and used items, from phones to cars and homes. It runs on iOS, Android, web and an admin dashboard, in Arabic and English. 2024–2026. The problem Weak trust, fear of losing money, long listing steps, unclear returns and limited payment options stop people from trading online. Sellers also don’t know when they’ll be paid. Objectives Trust & protection Hold the buyer’s payment until the item arrives as described. Faster listing Let AI fill a listing from a photo. Easy discovery Help people find the right item in any category. Flexible payment O"
 },
 {
 "p": "bazark",
 "s": 2,
 "t": "What sellers and buyers told me",
-"x": "Before designing, I needed to understand why people hesitate to buy and sell online, from both sides of the deal. I interviewed 3 sellers and 2 buyers about their last sale or purchase, then ran follow-up interviews with new users after the first design. Reconstructed notes: paraphrased, not quotes 5 interviews Follow-up interviews Survey with 20 people Hotjar 8 competitors Affinity mapping Person What I heard Opportunity P01 · SELLER · LISTING Adding a listing takes too many steps. Writing a good description is hard. Choosing the right category takes effort. AI listing P02 · SELLER · PAYOUTS I want to know when the sale money arrives. Why is part of my money on hold? How much can I withdraw right now? Seller wallet P03 · SELLER · REACH & RIGHTS Some platforms feel like electronics only. I need categories that help buyers find me. Who pays for return shipping? Discovery and return policy"
-},
-{
-"p": "bazark",
-"s": 3,
-"t": "A survey to check the themes",
-"x": "To check the interview themes with more people, 20 participants answered an online survey about buying and selling on online platforms. It had 24 questions. Results aren’t available, so no charts or percentages are shown Trust & problems Biggest problem when buying used items online Who should handle returns and complaints What matters most when choosing a platform Buying Auction or direct purchase, and why Would you like to negotiate prices Would you track orders inside the platform Selling Would you sell a used item Preferred fee: subscription, per listing or commission How important are photos and videos Expectations Preferred support channel Interest in loyalty points Must-have features: ratings, support, shipping, clear returns"
+"x": "Before designing, I needed to understand why people hesitate to buy and sell online, from both sides of the deal. I interviewed 3 sellers and 2 buyers about their last sale or purchase, then ran follow-up interviews with new users after the first design. Reconstructed notes: paraphrased, not quotes 5 interviews Follow-up interviews Hotjar 8 competitors Affinity mapping Person What I heard Opportunity P01 · SELLER · LISTING Adding a listing takes too many steps. Writing a good description is hard. Choosing the right category takes effort. AI listing P02 · SELLER · PAYOUTS I want to know when the sale money arrives. Why is part of my money on hold? How much can I withdraw right now? Seller wallet P03 · SELLER · REACH & RIGHTS Some platforms feel like electronics only. I need categories that help buyers find me. Who pays for return shipping? Discovery and return policy"
 },
 {
 "p": "bazark",
 "s": 4,
 "t": "Nine themes, and most were about trust and money",
-"x": "They kept coming back across interviews, the survey questions, Hotjar and competitors. Trust & safety Weak trust between strangers. Trust and money Buyer hesitation Buyers hold back from paying. Trust and money Financial uncertainty Fear of losing money. Trust and money Listing complexity Posting takes too many steps. Effort and clarity Unclear product info Real condition is hard to judge. Effort and clarity Return policies Refund rules are unclear. Trust and money Payment flexibility Few ways to pay. Trust and money Product discovery Hard to find the right item. Effort and clarity Category diversity Phones, cars and homes need different details. Effort and clarity"
+"x": "They kept coming back across interviews, Hotjar and competitors. Trust & safety Weak trust between strangers. Trust and money Buyer hesitation Buyers hold back from paying. Trust and money Financial uncertainty Fear of losing money. Trust and money Listing complexity Posting takes too many steps. Effort and clarity Unclear product info Real condition is hard to judge. Effort and clarity Return policies Refund rules are unclear. Trust and money Payment flexibility Few ways to pay. Trust and money Product discovery Hard to find the right item. Effort and clarity Category diversity Phones, cars and homes need different details. Effort and clarity"
 },
 {
 "p": "bazark",
@@ -73,7 +67,7 @@
 },
 {
 "p": "bazark",
-"s": 13,
+"s": 0,
 "t": "A photo does the typing",
 "x": "Sellers choose AI or manual. The manual way stays right beside it, so nobody is made to use AI. List with the AI assistant A photo and a short note let the AI fill in the details. AI or manual, photo upload, generate data. Manage my listings Listed and demand products, filtered by status, with view, edit and delete on every card. Track each listing Status, views and favourites show how each listing performs."
 },
@@ -99,7 +93,7 @@
 "p": "bazark",
 "s": 17,
 "t": "From 15 minutes to 1 or 2",
-"x": "15 → 1–2 min Time to publish a listing, measured in small usability tests with the AI listing assistant 600+ screens Designed from research to a live marketplace, 2024 to 2026 3 platforms App, website and admin dashboard 2 languages Arabic RTL and English LTR What I learned Trust before features Verification and buyer protection shaped decisions more than any single feature. AI saves work, not thinking Sellers still need to review and edit what the AI writes. Design for RTL from day one Icons, arrows and numbers change direction. It is not a late translation. Stay close to developers A shared design system made handoff faster with fewer errors. Next steps Proposed Analyse the survey Turn the 20 responses into findings and compare them with the interviews. Test auctions Run usability tests on bidding and payouts with real sellers. Improve AI listings Track how often sellers edit AI text a"
+"x": "15 → 1–2 min Time to publish a listing, measured in small usability tests with the AI listing assistant 600+ screens Designed from research to a live marketplace, 2024 to 2026 3 platforms App, website and admin dashboard 2 languages Arabic RTL and English LTR What I learned Trust before features Verification and buyer protection shaped decisions more than any single feature. AI saves work, not thinking Sellers still need to review and edit what the AI writes. Design for RTL from day one Icons, arrows and numbers change direction. It is not a late translation. Stay close to developers A shared design system made handoff faster with fewer errors. Next steps Proposed Test auctions Run usability tests on bidding and payouts with real sellers. Improve AI listings Track how often sellers edit AI text a"
 },
 {
 "p": "cook-buddy",
@@ -321,7 +315,7 @@
 "p": "velrene",
 "s": 2,
 "t": "What I learned before designing",
-"x": "2. Research I had a brand brief and one practice interview. I also studied how known shops handle the difficult moments. Real shoppers still need to confirm all of this. “I’d buy the suggested size if returns were free.” From one role-play interview, translated from Arabic Four ideas I borrowed Hermès Shows the shoe alone and on a foot. So does VELRÈNE. Jimmy Choo Lets shoppers share a wishlist. Mine hides private details. NET-A-PORTER Collects exchanges from home. I start this from the order. Baymard Institute Studies guest checkout. Mine needs no account."
+"x": "2. Research I had a brand brief and one practice interview. I also studied how known shops handle the difficult moments. Real shoppers still need to confirm all of this. “I’d buy the suggested size if returns were free.” From one role-play interview Four ideas I borrowed Hermès Shows the shoe alone and on a foot. So does VELRÈNE. Jimmy Choo Lets shoppers share a wishlist. Mine hides private details. NET-A-PORTER Collects exchanges from home. I start this from the order. Baymard Institute Studies guest checkout. Mine needs no account."
 },
 {
 "p": "velrene",
