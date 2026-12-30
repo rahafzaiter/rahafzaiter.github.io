@@ -119,13 +119,13 @@ dialog{padding:26px 20px;margin-bottom:calc(76px + var(--sb))}.stt{display:inlin
 @media(min-width:821px) and (max-width:1023px){header{gap:clamp(10px,1.8vw,20px);padding-left:20px;padding-right:20px}header b{font-size:30px}#sr{font-size:0;gap:0;padding:0;width:48px;height:48px;justify-content:center}#sr kbd{display:none}#cv{width:140px;height:58px;font-size:14px}}
 form input,form textarea{border-color:#9a7a3f}form label:last-of-type{margin-bottom:24px}dialog h2{margin-inline:0 68px!important;text-wrap:balance}dialog p,.card p,.card dd,.card .q,#hello p{text-wrap:pretty}#snd:hover,.dot:hover i{background:#fff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#fly,#petals{display:none}html{scroll-snap-type:none}}
-</style></head><body>
+</style><link rel="stylesheet" href="mirror.css"></head><body>
 <main id="stage">
-  <img id="flat" src="img/opening.webp" alt=""><canvas id="gl" role="img" aria-label="The palace. Drag to turn the piece in the glass case."></canvas>
+  <img id="flat" src="img/opening.webp" alt=""><div id="still" aria-hidden="true"></div><canvas id="gl" role="img" aria-label="The palace. Drag to turn the piece in the glass case."></canvas>
   <div id="fly"><img class="l" src="img/butterfly-wing-left.webp" alt=""><img class="r" src="img/butterfly-wing-right.webp" alt=""><img class="b" src="img/butterfly-body.webp" alt=""></div>
   <canvas id="petals"></canvas>
   <div id="hello" class="pane"><div class="k a" style="--i:0">Product Designer and UX Writer</div><h1 class="a" style="--i:1">Between Design <span>&amp; Words</span></h1><p class="a" style="--i:3">I’m Rahaf Zaiter. I design how people buy and sell on Bazark, and write its interface in Arabic and English.</p><div class="a" style="--i:4"><button class="btn" id="enter">Step through the mirror</button></div></div>
-  <div id="cards"></div><div id="dots"></div><div id="tip" class="glass">Drag to turn it</div><div id="turn" class="glass" role="slider" tabindex="0" aria-label="Turn the piece" aria-valuemin="-26" aria-valuemax="26" aria-valuenow="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.700M21 3v6h-6"/></svg><div id="rule"><i></i></div><span id="deg">0°</span></div>
+  <div id="cards"></div><div id="mirrors"></div><div id="dots"></div><div id="tip" class="glass">Drag to turn it</div><div id="turn" class="glass" role="slider" tabindex="0" aria-label="Turn the piece" aria-valuemin="-26" aria-valuemax="26" aria-valuenow="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.700M21 3v6h-6"/></svg><div id="rule"><i></i></div><span id="deg">0°</span></div>
   <section id="more" class="glass off" aria-label="More in this room"><h3>More in this room</h3><div id="row"><button class="ar" id="pv" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div id="strip"><div id="track"></div></div><button class="ar" id="nx" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><div id="pips"></div></section><div id="hint">Scroll to walk in</div>
 </main>
 <header><b>Rahaf Zaiter</b><button id="sr" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg><span>Search</span><kbd>/</kbd></button><button class="t" data-d="work">Work</button><button class="t" data-d="about">About</button><button class="t" data-d="contact">Contact</button><a id="lang" href="ar.html" lang="ar" hreflang="ar" aria-label="العربية">العربية</a><button id="snd" aria-label="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path class="no" d="m16 9.500 5 5m0-5-5 5"/></svg><i><u></u><u></u><u></u></i></button><button id="cv" data-d="cv">Download CV</button></header>
@@ -143,21 +143,22 @@ form input,form textarea{border-color:#9a7a3f}form label:last-of-type{margin-bot
 <button class="btn" type="submit">Send message</button><div class="st" role="status"></div></form>
 <p class="alt">You can also write to <a href="mailto:rahafzaiter@gmail.com">rahafzaiter@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/rahaf-zaiter" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://www.behance.net/rahafzaiter1" target="_blank" rel="noopener">Behance</a>.</p></dialog>
 <div id="case" aria-hidden="true"></div><audio id="au" src="night-music.mp3" loop preload="auto"></audio>
+<script src="mirror.js"></script>
 <script>
 {
 /* Every hall is three layers: the hall, the glass case, the piece. Positions are pixels of the 1536 x 864 pictures.
    vp = vanishing point, r / l = a point where the right / left wall meets the floor, d = distance of the case */
 const P=[
 {id:'opening',f:[1080,400],vp:[1080,392]},
-{id:'bazark',aka:'Bazark بازارك بازرك بزارك بزرك سوق marketplace',open:'bazark.html',img:'bazark',name:'Bazark',kind:'Marketplace',ac:'#134ebb',f:[408,400],vp:[410,490],r:[985,630],l:[100,640],d:.95,h:.05,cb:[100,148,711,864],pb:[210,229,595,588],q:'Listing an item: about 15 minutes became 1 to 2, in small usability tests',dl:[['My role','The only product designer, and the writer of all interface copy'],['Status','Live product']],
+{id:'bazark',aka:'Bazark بازارك بازرك بزارك بزرك سوق marketplace',open:'bazark.html',img:'bazark',g:[680,641,150],name:'Bazark',kind:'Marketplace',ac:'#134ebb',f:[408,400],vp:[410,490],r:[985,630],l:[100,640],d:.95,h:.05,cb:[100,148,711,864],pb:[210,229,595,588],q:'Listing an item: about 15 minutes became 1 to 2, in small usability tests',dl:[['My role','The only product designer, and the writer of all interface copy'],['Status','Live product']],
  dots:[[284,462,'Trust','Payment is held until the buyer confirms.'],[523,466,'Speed','One photo fills in the listing, and the seller reviews it.']]},
-{id:'velrene',aka:'VELRÈNE Velrene فيلرين فلرين فيلرينه أحذية shoes',img:'velrene',name:'VELRÈNE',kind:'Luxury retail',ac:'#7a1a2e',f:[455,400],vp:[790,470],r:[1430,580],l:[200,750],d:.95,h:.05,cb:[220,180,711,864],pb:[363,306,591,502],q:'How can a new shoe brand earn trust before the first pair is tried on?',dl:[['My role','Brand, UX, UI, design system and demo'],['Status','Concept project, no real orders']],open:'velrene.html',
+{id:'velrene',aka:'VELRÈNE Velrene فيلرين فلرين فيلرينه أحذية shoes',img:'velrene',g:[660,557,183],name:'VELRÈNE',kind:'Luxury retail',ac:'#7a1a2e',f:[455,400],vp:[790,470],r:[1430,580],l:[200,750],d:.95,h:.05,cb:[220,180,711,864],pb:[363,306,591,502],q:'How can a new shoe brand earn trust before the first pair is tried on?',dl:[['My role','Brand, UX, UI, design system and demo'],['Status','Concept project, no real orders']],open:'velrene.html',
  dots:[[396,452,'Which size is mine?','A size finder for each shoe asks about her feet, then suggests one size.'],[545,464,'What if it pinches?','A free exchange, collected from home.']]},
-{id:'cook-buddy',aka:'Cook Buddy CookBuddy كووك بودي كوك بودي كوكبودي طبخ cooking',open:'cook-buddy.html',img:'cook',name:'Cook Buddy',kind:'Cooking assistant',ac:'#b8380f',f:[415,400],vp:[330,480],r:[1020,630],l:[30,590],d:.95,h:.12,cb:[149,170,670,864],pb:[228,424,594,609],q:'From a chef’s recipe to an exact basket: a prototype we built in four days',dl:[['My role','Led the team, designed the interface and wrote the Arabic copy'],['Status','Hackathon prototype']],
+{id:'cook-buddy',aka:'Cook Buddy CookBuddy كووك بودي كوك بودي كوكبودي طبخ cooking',open:'cook-buddy.html',img:'cook',g:[640,621,170],name:'Cook Buddy',kind:'Cooking assistant',ac:'#b8380f',f:[415,400],vp:[330,480],r:[1020,630],l:[30,590],d:.95,h:.12,cb:[149,170,670,864],pb:[228,424,594,609],q:'From a chef’s recipe to an exact basket: a prototype we built in four days',dl:[['My role','Led the team, designed the interface and wrote the Arabic copy'],['Status','Hackathon prototype']],
  dots:[[430,500,'The basket does the maths','Pick a chef’s dish and how many are eating. The basket fills with the right amounts.'],[552,548,'Already at home','One tap removes what is already at home.']]},
-{id:'rida',aka:'RIDA Reda رداء ردا ريدا عباءة عباية abaya',open:'rida.html',img:'rida',name:'RIDA',kind:'Modest fashion',ac:'#6f1f2d',f:[385,400],vp:[400,535],r:[1120,660],l:[60,700],d:1.15,h:.13,cb:[176,78,590,803],pb:[243,170,498,707],q:'See how the abaya looks on you, before you buy',dl:[['My role','UX, UI, design system, copy and demo'],['Status','Concept project']],
+{id:'rida',aka:'RIDA Reda رداء ردا ريدا عباءة عباية abaya',open:'rida.html',img:'rida',g:[580,707,80],name:'RIDA',kind:'Modest fashion',ac:'#6f1f2d',f:[385,400],vp:[400,535],r:[1120,660],l:[60,700],d:1.15,h:.13,cb:[176,78,590,803],pb:[243,170,498,707],q:'See how the abaya looks on you, before you buy',dl:[['My role','UX, UI, design system, copy and demo'],['Status','Concept project']],
  dots:[[316,392,'Her model','She creates it once: skin tone, height, heel and undertone.'],[392,610,'Compare','Two abayas side by side on her model.']]},
-{id:'ux-writing',aka:'UX writing UXwriting كتابة تجربة المستخدم يو اكس رايتنغ أنجز انجز Anjez microcopy كتاب الكلمات Book of Words',open:'ux-writing.html',img:'words',name:'UX writing',kind:'Anjez and the Book of Words',ac:'#5b2f86',f:[425,400],vp:[420,535],r:[1030,650],l:[100,650],d:.95,h:.06,cb:[210,128,635,864],pb:[291,219,592,587],q:'Calm words for a tense moment',dl:[['Inside','Anjez, a team course project, and 8 entries from the Book of Words'],['Languages','Arabic first, with the meaning in English']],
+{id:'ux-writing',aka:'UX writing UXwriting كتابة تجربة المستخدم يو اكس رايتنغ أنجز انجز Anjez microcopy كتاب الكلمات Book of Words',open:'ux-writing.html',img:'words',g:[620,634,130],name:'UX writing',kind:'Anjez and the Book of Words',ac:'#5b2f86',f:[425,400],vp:[420,535],r:[1030,650],l:[100,650],d:.95,h:.06,cb:[210,128,635,864],pb:[291,219,592,587],q:'Calm words for a tense moment',dl:[['Inside','Anjez, a team course project, and 8 entries from the Book of Words'],['Languages','Arabic first, with the meaning in English']],
  dots:[[478,306,'One message, three versions','Each version has the reason for the change.'],[365,340,'Honest credit','Every entry is marked as mine or the team’s.']]}];
 /* right to left: the whole picture is mirrored, so the mirror, the walk and the hand all change side */
 const R=document.dir==='rtl',$=s=>document.querySelector(s),IW=1536,IH=864,F=900,N=P.length,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t),span=(t,a,b)=>clamp((t-a)/(b-a));
@@ -167,11 +168,14 @@ $('#cards').innerHTML=P.slice(1).map((p,i)=>`<article class="card glass pane pre
 $('#track').innerHTML=P.slice(1).map((p,i)=>`<button data-go="${i+1}" aria-label="${p.name}" title="${p.name}" style="background-image:url(img/${p.img}-thumb.webp)"></button>`).join('');$('#pips').innerHTML=P.slice(1).map(()=>'<i></i>').join('');
 const panes=[$('#hello'),...document.querySelectorAll('.card')],docks=[...$('#track').children],pips=[...$('#pips').children],stops=[...document.querySelectorAll('.stop')],dots=[];
 P.forEach((p,i)=>(p.dots||[]).forEach((d,j)=>{const b=document.createElement('button');b.className='dot';b.style.setProperty('--dl',.25+j*.12+'s');b.setAttribute('aria-pressed','false');b.innerHTML=`<i></i><span class="glass">${d[2]}</span>`;const o={b,i,x:d[0],y:d[1],d};b.onclick=()=>look(near_===o?null:o);$('#dots').append(b);dots.push(o)}));
+/* a palace mirror with the project's own screen stands beside each case */
+const exh=P.map(p=>{if(!p.g)return null;const e=document.createElement('div');e.className='exh';e.append(Mirror.make(p.id));$('#mirrors').append(e);return e});
 
+P.forEach((p,i)=>{if(i){p.d=1;p.vp=[p.f[0],480]}});
 /* ---------- pictures into WebGL ---------- */
 const cv=$('#gl'),gl=cv.getContext('webgl',{antialias:true,premultipliedAlpha:true});
-const VS=`attribute vec3 p;attribute vec2 u;uniform vec3 cam;uniform vec4 A;uniform vec4 R;uniform vec2 Q;uniform vec2 yaw;varying vec2 v;varying float z;
-void main(){vec3 q=p;float x=p.x-Q.x,k=p.z-Q.y;q.x=Q.x+x*R.x+k*R.y;q.z=Q.y-x*R.y+k*R.x;q-=cam;q=vec3(q.x*yaw.x-q.z*yaw.y,q.y,q.x*yaw.y+q.z*yaw.x);gl_Position=vec4(A.x*q.x+A.z*q.z,A.y*q.y+A.w*q.z,q.z-.04,q.z);v=u;z=k;}`;
+const VS=`attribute vec3 p;attribute vec2 u;uniform vec3 cam;uniform vec4 A;uniform vec4 R;uniform vec2 Q;uniform vec2 yaw;uniform vec3 G;varying vec2 v;varying float z;
+void main(){vec3 q=p;float x=p.x-Q.x,k=p.z-Q.y;q.x=Q.x+x*R.x+k*R.y;q.z=Q.y-x*R.y+k*R.x;q.xy=q.xy*G.x+G.yz;q.z=Q.y+(q.z-Q.y)*G.x;q-=cam;q=vec3(q.x*yaw.x-q.z*yaw.y,q.y,q.x*yaw.y+q.z*yaw.x);gl_Position=vec4(A.x*q.x+A.z*q.z,A.y*q.y+A.w*q.z,q.z-.04,q.z);v=u;z=k;}`;
 const FS=`precision mediump float;uniform sampler2D t;uniform vec4 E;uniform vec2 S;uniform vec3 L;varying vec2 v;varying float z;
 void main(){vec4 c=texture2D(t,v);vec3 warm=vec3(1.,.95,.84);
 if(L.x>0.){float b=v.x+v.y*.45-L.y;c.rgb+=c.a*L.x*(exp(-b*b*90.)+.6*exp(-(b-.16)*(b-.16)*500.))*(1.-smoothstep(L.z-.12,L.z,v.y));}
@@ -194,20 +198,26 @@ async function build(i){const p=P[i];if(i===0){await load('opening');p.hall=hall
   const c=document.createElement('canvas');c.width=hm.width||1;c.height=hm.height||1;const x=c.getContext('2d');if(hm.width)x.drawImage(hm,0,0);const H=x.getImageData(0,0,c.width,c.height),at=(u,v)=>H.data[(Math.round(v*(c.height-1))*c.width+Math.round(u*(c.width-1)))*4]/255;
   const[a,b,e,g]=p.cb;p.d=1;p.vp=[p.f[0],EYE];p.hall=room();p.case=sheet(1,1,(s,t)=>[mix(a,e,s),mix(b,g,t),p.d,s,t],p);
   const[k,l,m,n]=p.pb;p.height=at;p.piece=sheet(72,72,(s,t)=>{const D=p.d-p.h*at(s,t)-.004,X=mix(k,m,s),Y=mix(l,n,t),q=p.d/D;return[(X-p.vp[0])*q+p.vp[0],(Y-p.vp[1])*q+p.vp[1],D,s,t]},p);p.ready=1}
-if(ok){pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,VS));gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(pr,0,'p');gl.bindAttribLocation(pr,1,'u');gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))ok=false;else{gl.useProgram(pr);for(const n of['yaw','cam','A','R','Q','E','S','L'])un[n]=gl.getUniformLocation(pr,n);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);(async()=>{for(let i=0;i<N;i++)await build(i)})()}}
-if(!ok){cv.style.display='none';$('#flat').style.display='block'}
-cv.addEventListener('webglcontextlost',()=>{ok=false;cv.style.display='none';$('#flat').style.display='block'});
+if(ok){pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,VS));gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(pr,0,'p');gl.bindAttribLocation(pr,1,'u');gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))ok=false;else{gl.useProgram(pr);for(const n of['G','yaw','cam','A','R','Q','E','S','L'])un[n]=gl.getUniformLocation(pr,n);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);(async()=>{for(let i=0;i<N;i++)await build(i)})()}}
+const flat=()=>{ok=false;cv.style.display='none';$('#flat').style.display=$('#still').style.display='block'};if(!ok)flat();
+cv.addEventListener('webglcontextlost',flat);
 
 /* ---------- state ---------- */
 let W,H,D=1,small,mx=0,my=0,tx=0,ty=0,cur=-1,now=0,q=0,qv=0,fx=0,fy=0,near_=null,push=0,th=0,tv=0,drag=null,turned=false,landed=0,opening=0;
-let htop=500;function size(){W=innerWidth;H=innerHeight;small=W<=820;htop=small?$('#hello').offsetTop:500;D=Math.min(devicePixelRatio||1,small?2:1.75);cv.width=W*D;cv.height=H*D;const c=$('#petals'),r=Math.min(devicePixelRatio||1,2);c.width=W*r;c.height=H*r;c.getContext('2d').setTransform(r,0,0,r,0,0);fit()}
+let htop=500;function size(){W=innerWidth;H=innerHeight;small=W<=820;htop=small?$('#hello').offsetTop:500;D=Math.min(devicePixelRatio||1,small?2:1.75);cv.width=W*D;cv.height=H*D;const c=$('#petals'),r=Math.min(devicePixelRatio||1,2);c.width=W*r;c.height=H*r;c.getContext('2d').setTransform(r,0,0,r,0,0);group();fit()}
 function rect(p,i){let s,x,y;if(small){s=Math.max(i?H*.63/IH:Math.min(H*.63,(htop-22)/800*IH)/IH,W/IW);x=W/2-p.f[0]*s;y=i?26:-8}else{s=Math.max(W/IW,H/IH)*1.035;x=W*(i?(W<1181?.42:.425):.7)-p.f[0]*s;y=(H-IH*s)/2}return{s,x:i?x:clamp(x,W-IW*s,0),y:small?y:clamp(y,H-IH*s,0)}}
+/* the case and its mirror are one group: they share the free space between the list and the card, and shrink together.
+   k = scale of the case, X Y = where the foot of its glass edge goes (picture pixels), w = width of the mirror */
+function group(){const m=$('#more'),side=small&&W>H&&H<=520,top=small&&!side?m.offsetTop+m.offsetHeight+8:$('header').offsetHeight+4;P.forEach((p,i)=>{if(!p.g)return;const r=rect(p,i),c=panes[i],[ge,by,ty]=p.g,a=small?(side?18:10):(R?W-m.offsetLeft:m.offsetLeft+m.offsetWidth)+clamp(W*.014,10,22),b=small&&!side?W-10:(R?W-c.offsetLeft-c.offsetWidth:c.offsetLeft)-clamp(W*.016,12,26),room=b-a,wc=(ge-p.cb[0])*r.s;
+    const floor=side?H-66:small?c.offsetTop-14:H-(H<620?20:34),want=clamp(room*(small?.37:.35),76,250);let w=want,k,Y;
+    for(let n=0;n<4;n++){const h=w*620/320;k=Math.min(small?1:.86,(room-w*.9)/wc);Y=small?floor-h*.036:Math.min(r.y+(IH-(IH-by)*k)*r.s,floor-h*.036);k=Math.min(k,(Y-top)/((by-ty)*r.s));const max=(Y-top)/(598/620)*320/620;if(w<=max+.5)break;w=Math.max(60,max)}
+    const total=wc*k+w*.9,x=a+(room-total)/2+wc*k,X=(x-r.x)/r.s,Yp=(Y-r.y)/r.s;p.k=k;p.G=[k,(X-p.f[0]-(ge-p.f[0])*k)/F,(EYE-Yp-(EYE-by)*k)/F];p.w=w;exh[i].style.width=w+'px'})}
 /* picture point (at a distance) to screen, through the camera and the turn of the piece */
-function proj(p,i,c,x,y,d,piece){const r=rect(p,i);let X=(x-p.vp[0])/F*d,Y=(p.vp[1]-y)/F*d,Z=d;if(piece){const[a,,e]=p.pb,ox=((a+e)/2-p.vp[0])/F*p.d,k=Z-p.d,dx=X-ox,co=Math.cos(th),si=Math.sin(th);X=ox+dx*co+k*si;Z=p.d-dx*si+k*co}const z=Z-c[2];const px=r.x+((X-c[0])/z*F+p.vp[0])*r.s;return[R?W-px:px,r.y+(p.vp[1]-(Y-c[1])/z*F)*r.s]}
+function proj(p,i,c,x,y,d,piece){const r=rect(p,i);let X=(x-p.vp[0])/F*d,Y=(p.vp[1]-y)/F*d,Z=d;if(piece){const[a,,e]=p.pb,ox=((a+e)/2-p.vp[0])/F*p.d,k=Z-p.d,dx=X-ox,co=Math.cos(th),si=Math.sin(th);X=ox+dx*co+k*si;Z=p.d-dx*si+k*co}if(p.G){X=X*p.G[0]+p.G[1];Y=Y*p.G[0]+p.G[2];Z=1+(Z-1)*p.G[0]}const z=Z-c[2];const px=r.x+((X-c[0])/z*F+p.vp[0])*r.s;return[R?W-px:px,r.y+(p.vp[1]-(Y-c[1])/z*F)*r.s]}
 function layer(m,t,p,i,c,o){const r=rect(p,i);gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.e);gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(1,2,gl.FLOAT,false,20,12);gl.bindTexture(gl.TEXTURE_2D,tex[t]);
   gl.uniform3f(un.cam,c[0]-(o.at||0),c[1],c[2]);gl.uniform2f(un.yaw,Math.cos(c[3]||0),Math.sin(c[3]||0));const m1=R?-1:1;gl.uniform4f(un.A,m1*2*F*r.s/W,2*F*r.s/H,m1*(2*(r.x+p.vp[0]*r.s)/W-1),1-2*(r.y+p.vp[1]*r.s)/H);
-  const a=o.th||0;gl.uniform4f(un.R,Math.cos(a),Math.sin(a),0,0);gl.uniform2f(un.Q,o.ox||0,p.d||0);const e=o.e||[0,0,0,0];gl.uniform4f(un.E,e[0]*D,e[1]*D,e[2]*D,e[3]*D);gl.uniform2f(un.S,o.rim||0,cv.height);gl.uniform3f(un.L,o.li||0,o.lx||0,o.ly||0);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
-function thing(i,c,o={}){const p=P[i],[a,,e]=p.pb;layer(p.case,p.img+'-case',p,i,c,{...o,li:.2,lx:.55+(R?-mx:mx)*.55+(c[0]-(o.at||0))*1.2,ly:p.id==='rida'?.86:.62});layer(p.piece,p.img+'-piece',p,i,c,{...o,th:i===cur?th:0,ox:((a+e)/2-p.vp[0])/F*p.d})}
+  const a=o.th||0;gl.uniform4f(un.R,Math.cos(a),Math.sin(a),0,0);gl.uniform2f(un.Q,o.ox||0,p.d||0);const G=o.G||[1,0,0];gl.uniform3f(un.G,G[0],G[1],G[2]);const e=o.e||[0,0,0,0];gl.uniform4f(un.E,e[0]*D,e[1]*D,e[2]*D,e[3]*D);gl.uniform2f(un.S,o.rim||0,cv.height);gl.uniform3f(un.L,o.li||0,o.lx||0,o.ly||0);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+function thing(i,c,o={}){const p=P[i],[a,,e]=p.pb;o={...o,G:p.G};layer(p.case,p.img+'-case',p,i,c,{...o,li:.2,lx:.55+(R?-mx:mx)*.55+(c[0]-(o.at||0))*1.2,ly:p.id==='rida'?.86:.62});layer(p.piece,p.img+'-piece',p,i,c,{...o,th:i===cur?th:0,ox:((a+e)/2-p.vp[0])/F*p.d})}
 /* c[0] is counted from project i; every hall and case in sight is drawn at its own place in the long room */
 function scene(i,c,o={}){if(!i){if(P[0].ready)layer(P[0].hall,'opening',P[0],0,c,o);return}
   const near=i+Math.round(c[0]/GAP),put=(k,f)=>{const n=((k-1)%5+5)%5+1;if(P[n].ready)f(n,{...o,at:(k-i)*GAP})};
@@ -237,13 +247,14 @@ function step(dt,ts){const target=clamp(scrollY/stops[1].offsetTop,0,N-1);
   if(ok)paint(k,t,near,sway);
   const c=camNow,p=P[near];
   dots.forEach(d=>{const on=d.i===near&&still&&ok&&Math.abs(th)<.2;d.b.classList.toggle('on',on);d.b.style.visibility=on?'visible':'hidden';if(d.i===near&&p.height){const[a,b,e,g]=p.pb,z=p.d-p.h*p.height(clamp((d.x-a)/(e-a)),clamp((d.y-b)/(g-b)));const s=proj(p,near,c,(d.x-p.vp[0])*p.d/z+p.vp[0],(d.y-p.vp[1])*p.d/z+p.vp[1],z,true);d.b.style.transform=`translate(${s[0]}px,${s[1]}px)`}});
+  exh.forEach((e,i)=>{if(!e)return;const on=i===near&&still&&!near_&&opening<.05,g=e.firstChild.firstChild;if(Math.abs(i-near)<2&&!g.src)g.src=Mirror.data[P[i].id].src;e.classList.toggle('on',on);if(i===near){const s=proj(P[i],i,c,P[i].g[0],P[i].g[1],1),h=P[i].w*620/320;e.style.transform=`translate(${s[0]-P[i].w*(R?.9:.1)}px,${s[1]-h*598/620}px)`}});
   const up=near&&still&&ok;$('#turn').classList.toggle('on',!!up&&!near_);if(up){landed+=dt;let e=proj(p,near,c,(p.pb[0]+p.pb[2])/2,p.cb[1],p.d);$('#tip').style.transform=`translate(${e[0]}px,${Math.max(e[1]+14,small?122:96)}px) translateX(-50%)`;e=proj(p,near,c,(p.pb[0]+p.pb[2])/2,Math.min(p.cb[3],800),p.d);$('#turn').style.transform=`translate(${e[0]}px,${Math.min(e[1],H-70)}px)`;const g=Math.round((th+sway)*57.3);if(g!==$('#deg').g){$('#deg').g=g;$('#deg').textContent=g+'°';$('#turn').setAttribute('aria-valuenow',g)}$('#rule i').style.transform=`translateX(${((R?-1:1)*(th+sway)*160%9).toFixed(1)}px)`}else landed=0;$('#tip').style.opacity=up&&!turned&&landed>1.2&&!near_?1:0;
   return near}
 let camNow=[0,0,0],said=-1;
 function paint(k,t,near,sway){gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.SCISSOR_TEST);gl.clearColor(1,.98,.953,1);gl.clear(gl.COLOR_BUFFER_BIT);
   const I=idle();th+=sway;
   if(t<=0||t>=1||!P[k+1].ready){const i=t>=1&&P[k+1].ready?k+1:k;let c=I;
-    if(push>.002&&last&&last.i===i){const p=P[i],m=1.75,g=smooth(push)*(1-1/m),[a]=[0],X=(last.x-p.vp[0])/F*p.d,Y=(p.vp[1]-last.y)/F*p.d;c=[mix(I[0],X*(1-1/m),smooth(push)),mix(I[1],Y*(1-1/m),smooth(push)),p.d*g]}
+    if(push>.002&&last&&last.i===i){const p=P[i],m=1.75,g=smooth(push)*(1-1/m),[a]=[0],X=(last.x-p.vp[0])/F*p.d*p.G[0]+p.G[1],Y=(p.vp[1]-last.y)/F*p.d*p.G[0]+p.G[2];c=[mix(I[0],X*(1-1/m),smooth(push)),mix(I[1],Y*(1-1/m),smooth(push)),p.d*g]}
     if(opening>0){const p=P[i],g=smooth(opening)*.62,X=(p.f[0]-p.vp[0])/F*p.d;c=[mix(c[0],X*.62,smooth(opening)),c[1],Math.max(c[2],p.d*g)]}
     camNow=c;scene(i,c)}
   else if(k===0){/* into the mirror: the glass opens on the next hall */
@@ -261,6 +272,7 @@ function tick(ts){const dt=Math.min(.05,(ts-now)/1000||.016);now=ts;if(!calm){mx
   const open=$('#case').classList.contains('open');opening+=((open?1:0)-opening)*Math.min(1,dt*3);
   if(!open||opening<.97){const n=step(dt,ts);if(!calm){petals(dt);const p=P[n],r=rect(p,n),a=ts/1000,g0=r.x+(p.f[0]+(n?185:-250))*r.s,gx=(R?W-g0:g0)+Math.sin(a*.7)*36,gy=r.y+(n?150:300)*r.s+Math.sin(a*1.3)*20;if(!fx){fx=gx;fy=gy}const m=Math.min(1,dt*1.5);fx+=(gx-fx)*m;fy+=(gy-fy)*m;$('#fly').style.transform=`translate(${fx}px,${fy+Math.sin(a*6)*3}px) rotate(${clamp((gx-fx)*.12,-28,28)}deg)`}}
   requestAnimationFrame(tick)}
+document.fonts&&document.fonts.ready.then(()=>size());
 addEventListener('resize',()=>{size();marks()});addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){tx=e.clientX/W*2-1;ty=e.clientY/H*2-1}});
 const grab=e=>{if(near_)look(null);if(!cur)return;drag={x:e.clientX,t:performance.now()};tv=0;e.currentTarget.setPointerCapture(e.pointerId);cv.classList.add('drag')};
 const move=e=>{if(!drag)return;const n=performance.now(),dx=(e.clientX-drag.x)*(R?-1:1),g=1-Math.min(1,Math.abs(th)/.46)*.88,d=-dx/(small?190:300)*g;th=clamp(th+d,-.46,.46);tv=mix(tv,d/Math.max(.008,(n-drag.t)/1000),.4);drag={x:e.clientX,t:n};if(Math.abs(th)>.15)turned=true};
@@ -331,7 +343,8 @@ sb.onclick=()=>{off(window);if(au.paused){keep('on');play()}else{keep('off');au.
 if(keep()!=='off')play().then(ok=>{if(!ok)listen(window)});
 let hush=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){hush=!au.paused;au.pause()}else if(hush)play()});
 /* without WebGL or with reduced motion: still pictures */
-if(!ok){let f=-1;setInterval(()=>{if(cur!==f&&cur>=0){f=cur;$('#flat').src='img/'+(P[f].img||'opening')+'.webp';$('#flat').style.objectPosition=(P[f].f[0]/IW*100)+'% 50%'}},120)}
+/* without WebGL, or with reduced motion, the same scene stands still: the room, the case and the piece as pictures */
+{let f='';setInterval(()=>{if(ok||cur<0)return;const p=P[cur],key=[cur,W,H,p.k].join();if(key===f)return;f=key;const m=$('#flat');m.src='img/'+(cur?p.img+'-room':'opening')+'.webp';m.style.objectPosition=cur?'50% 50%':(p.f[0]/IW*100)+'% 50%';$('#still').innerHTML='';if(cur)for(const[n,b]of[['case',p.cb],['piece',p.pb]]){p.d=1;p.vp=[p.f[0],EYE];const a=proj(p,cur,[0,0,0],b[0],b[1],1),z=proj(p,cur,[0,0,0],b[2],b[3],1),e=new Image();e.alt='';e.src='img/'+p.img+'-'+n+'.webp';e.style.cssText=`left:${Math.min(a[0],z[0])}px;top:${a[1]}px;width:${Math.abs(z[0]-a[0])}px;height:${z[1]-a[1]}px;transform:scaleX(${R?-1:1})`;$('#still').append(e)}},120)}
 window.__palace={jump(v){q=v;qv=0},get q(){return q},set th(v){th=v;tv=0;drag={x:0,t:0}},free(){drag=null},get ready(){return P.every(p=>p.ready)}};
 size();requestAnimationFrame(tick);document.fonts&&document.fonts.ready.then(size);
 {const h=location.hash.slice(1),i=P.findIndex(p=>p.id===h),r=P.findIndex(p=>'read-'+p.id===h);if(i>0)go(i);else if(r>0){go(r);openCase(P[r].open,0,r,true)}else if(['work','about','contact','cv','search'].includes(h))say(h)}

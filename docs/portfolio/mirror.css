@@ -1,0 +1,72 @@
+/* The palace mirror and the openings of the case studies. Logical properties only: the same file serves both directions. */
+.mirror{display:block;position:relative;width:100%;aspect-ratio:320/620;margin:0;padding:0;border:0;background:none;isolation:isolate;cursor:zoom-in;touch-action:pan-y pinch-zoom;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mirror .ui{position:absolute;left:12.1875%;top:8.2258%;width:75.625%;height:84.5161%;max-width:none;border-radius:12.81% / 5.916%;background:var(--bg,#fff);object-fit:contain;box-shadow:0 9px 19px #4625552e}
+.mirror::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:url(img/exhibits/mirror-frame.svg) center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px #6c4a2d33);transition:filter .35s}
+/* glass: a hairline of light just inside the gold */
+.mirror::after{content:"";position:absolute;z-index:1;pointer-events:none;left:12.1875%;top:8.2258%;width:75.625%;height:84.5161%;border-radius:12.81% / 5.916%;box-shadow:inset 0 0 0 1px #ffffffb3,inset 0 0 6px #46255526}
+.expand{position:absolute;z-index:2;inset-inline-end:3%;bottom:6.5%;width:clamp(26px,17%,46px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #d9b87a;border-radius:50%;color:#462555;background:#fffaf3e6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 6px #46255533}.expand svg{width:52%;height:52%}
+.mirror:focus-visible{outline:3px solid #462555;outline-offset:4px;border-radius:14px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.mirror:hover{transform:translateY(-6px)}.mirror:hover::before{filter:drop-shadow(0 0 1px #fff3cd) drop-shadow(0 1px 5px #d9a84ecc)}}
+
+/* in the hall: placed by script on the marble, beside the glass case */
+.exh{position:absolute;z-index:4;left:0;right:auto;top:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.exh.on{opacity:1;visibility:visible;transition:opacity .7s .45s,visibility 0s .45s}
+.exh::before{content:"";position:absolute;z-index:-1;left:4%;right:4%;bottom:-2.2%;height:4.6%;border-radius:50%;background:#46255559;filter:blur(7px)}
+.exh>.mirror{rotate:none}
+#still{position:absolute;inset:0;display:none}#still img{position:absolute;max-width:none}
+
+/* short phones: the card and the row of rooms tighten up so that the case and its mirror keep their place; nothing is hidden */
+@media(max-width:820px) and (min-height:521px) and (max-height:720px){
+.card,.card.in{padding:12px 16px 14px;bottom:calc(72px + var(--sb))}.card .no{font-size:16px;line-height:1.2}.card h2{font-size:28px;margin:0 0 2px}.card .q{font-size:18px;line-height:1.15;margin-bottom:6px}.swap{padding-top:6px;margin-bottom:12px}.swap dl,.note{font-size:15px;line-height:1.35}
+}
+@media(max-width:360px) and (min-height:521px) and (max-height:720px){
+.card,.card.in{padding:10px 14px 12px;bottom:calc(68px + var(--sb))}.card .no,.card .stt{font-size:14px;line-height:1.25}.card h2{font-size:25px}.card .q{font-size:17px}.swap dl,.note{font-size:14px;line-height:1.3}.swap{margin-bottom:10px;padding-top:5px}.card .btn{min-height:44px;font-size:15px;padding:6px 12px}.card .nx{width:44px;height:44px}
+}
+
+/* small phones on their side: the card stands beside the group instead of covering it */
+@media(max-width:820px) and (max-height:520px) and (orientation:landscape){
+.card,.card.in{left:auto;right:12px;width:min(47vw,360px);max-height:calc(100svh - 122px);padding:12px 16px}[dir=rtl] .card,[dir=rtl] .card.in{right:auto;left:12px}.card h2{font-size:27px}.card .q{font-size:18px;margin-bottom:6px}.swap{padding-top:6px;margin-bottom:10px}
+.card .act{position:sticky;bottom:-12px;z-index:2;background:#fffaf3;padding:6px 0}
+#stage::after{display:none}
+}
+@media(max-width:820px) and (max-height:720px){#tip{font-size:13px;padding:3px 10px}}
+
+/* the screen, large */
+dialog.zoom{box-sizing:border-box;margin:auto;padding:12px 14px 14px;width:max-content;max-width:96vw;max-height:96dvh;overflow:hidden;background:#fffaf3;color:#462555;border:1px solid #d9b87a;border-radius:22px;box-shadow:0 30px 90px #1c102655}
+dialog.zoom::backdrop{background:#25102f99;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.zoom-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 2px 10px;font-size:20px}
+.zoom-x{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid #d9b87a;border-radius:50%;background:#fff;color:#462555;font:400 24px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.zoom-in{overflow:auto;max-height:calc(96dvh - 88px);border-radius:12px;overscroll-behavior:contain;background:#fff}
+.zoom-in img{display:block;height:auto;width:min(88vw,460px,max(300px,calc((96dvh - 88px)*var(--r))));margin:auto}
+html.zooming{overflow:hidden}
+.zoom :focus-visible{outline:3px solid #462555;outline-offset:2px}
+
+/* ---- the opening of a case study ---- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero.ex .win{position:absolute;inset:auto;inset-inline-start:900px;top:158px;width:364px;height:auto;aspect-ratio:auto;margin:0}
+.hero.ex .tx{top:236px}.hero.ex .ed{margin-bottom:18px}.hero.ex .q{margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center}
+.cta .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;box-sizing:border-box}.cta .ext{width:18px;height:18px;flex:none}
+.cta .two{background:#fffaf3;color:#462555}
+@media(hover:hover){.cta .btn:hover{background:#5a3170}.cta .two:hover{background:#fff}.cta .btn:hover{text-decoration:underline;text-underline-offset:4px}}
+.what{margin:16px 0 0;font-size:16px;color:#3d3044}
+.rd{display:inline-block;min-height:44px;margin-top:22px;padding:8px 0;font-weight:600;font-size:17px;color:#462555;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#d9b87a;text-decoration-thickness:2px}
+@media(min-width:900px) and (max-width:1439px){
+.hero.ex{grid-template-columns:minmax(0,1fr) clamp(250px,28vw,380px);gap:5vw;padding-top:156px;padding-bottom:56px}
+.hero.ex .win{position:relative;inset:auto;order:2;width:100%}.hero.ex .tx{top:auto}
+}
+@media(max-width:899px){
+.hero.ex{display:flex;flex-direction:column;align-items:center;padding:74px 20px 40px;text-align:center}
+.hero.ex .win{position:relative;inset:auto;order:2;width:min(330px,80vw)!important}
+.hero.ex .tx{display:contents}.hero.ex .tx>*{order:1}.hero.ex .tx>.rd{order:3;margin-top:18px}
+.hero.ex h1{font-size:54px;margin-top:4px}.hero.ex .ed{font-size:36px;margin:0 0 6px}.hero.ex .q{font-size:18px;line-height:1.4;margin:0 auto 18px;max-width:420px}
+.cta{justify-content:center;gap:14px 16px;margin-bottom:20px}.what{margin:-6px 0 18px}
+.cta .btn{padding:12px 22px;font-size:16px;min-height:48px}
+.cta:has(.two){gap:14px 18px}.cta:has(.two) .btn{padding:12px 13px;font-size:15px;gap:7px}.cta:has(.two) .ext{width:15px;height:15px}
+}
+@media(max-width:899px) and (max-height:620px){.hero.ex{padding-top:68px}.hero.ex h1{font-size:40px}.hero.ex .ed{font-size:28px}.hero.ex .q{font-size:16px;margin-bottom:14px}}
+@media(max-width:899px) and (orientation:landscape) and (max-height:520px){
+.hero.ex{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:28px;align-items:center;text-align:start;padding:70px 28px 24px}
+.hero.ex .tx{display:block;text-align:start}.hero.ex .win{width:190px!important}.hero.ex .q{margin-inline:0}.cta{justify-content:flex-start;margin-bottom:0}.what{margin:12px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.mirror,.mirror::before,.exh,.exh.on{transition:none}}
